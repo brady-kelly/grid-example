@@ -5,7 +5,10 @@ import ProductCard, { productCardSize } from "./product-card-shadcn";
 
 export default function ProductsSection() {
   const products = BuildTestproductList();
-  const windowWidth = document.documentElement.clientWidth;
+  let windowWidth = 1000;
+  if (typeof window !== "undefined") {
+    windowWidth = document.documentElement.clientWidth;
+  }
   const cardWidth = 220;
   const cols = Math.floor(windowWidth / productCardSize.width);
   const rows = Math.ceil(products.length / cols);
@@ -18,7 +21,8 @@ export default function ProductsSection() {
         {products.map((product, index) => (
           <div
             key={index}
-            className={`${maxWidthClass} mt-0 mr-0 ml-0 mb-[2.992em]`}>
+            className={`${maxWidthClass} mt-0 mr-0 ml-0 mb-[2.992em]`}
+          >
             <ProductCard
               productUrl={product.productUrl}
               imageSrc={product.imageSrc}
